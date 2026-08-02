@@ -1,0 +1,72 @@
+{% extends "restorent/base.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'restorent/css/home.css' %}?v=3">
+{% endblock css %}
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+       <div class="hero-badge"><i class="fa-solid fa-star"></i> Rated #1 Gourmet Restaurant in Town</div>
+       <h1>Welcome to Our <span class="text-highlight">Restorent</span></h1>
+       <p class="hero-subtitle">Fresh Food &bull; Fast Delivery &bull; Great Taste</p>
+       <p class="hero-description">Experience culinary craftsmanship with every bite. We combine organic local ingredients with master recipes to deliver an unforgettable dining experience right to your table.</p>
+       <div class="hero-buttons">
+           <a href="{% url 'menu' %}" class="btn-m"><i class="fa-solid fa-utensils"></i> View Menu</a>
+           <a href="{% url 'contact' %}" class="btn-c"><i class="fa-solid fa-paper-plane"></i> Contact Us</a>
+       </div>
+    </div>
+</section>
+
+<!-- Stats Highlight Section -->
+<section class="stats-section">
+    <div class="stats-container">
+        <div class="stat-box">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Master Chefs</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Delicious Dishes</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+            <div class="stat-number">30 Mins</div>
+            <div class="stat-label">Average Delivery</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+            <div class="stat-number">4.9 ★</div>
+            <div class="stat-label">Customer Rating</div>
+        </div>
+    </div>
+</section>
+
+<section class="feature">
+    <div class="section-tag">EXCELLENCE GUARANTEED</div>
+    <h1 class="section-title">Why Choose Us</h1>
+    <div class="main">
+            <div class="feature-card">
+                 <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+                 <h3>Fresh Food</h3>
+                 <p>Prepared with 100% fresh, locally sourced organic ingredients every single day by our expert culinary team.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Fast Delivery</h3>
+                <p>Hot, fresh, and insulated delivery right to your door within 30 minutes of placing your order.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+                <h3>Best Quality</h3>
+                <p>Uncompromising quality standards and rich flavors crafted to satisfy your highest gourmet expectations.</p>
+            </div>
+    </div>
+</section>
+{% endblock content %}

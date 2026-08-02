@@ -1,0 +1,47 @@
+{% extends "restorent/base.html" %}
+{% load static %}
+
+{% block title %}Our Menu{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'restorent/css/menu.css' %}?v=3">
+{% endblock css %}
+
+{% block content %}
+<section class="menu-header-section">
+    <div class="menu-header-content">
+        <span class="menu-badge"><i class="fa-solid fa-utensils"></i> FRESH & DELICIOUS</span>
+        <h1 class="title">Our Culinary Menu</h1>
+        <p class="menu-subtitle">Handcrafted dishes made from the finest ingredients, delivered hot to your doorstep.</p>
+    </div>
+</section>
+
+<div class="menu-container">
+{% for food in foods %}
+<div class="foodcards">
+    <div class="card-image-wrapper">
+        <img src="{{ food.image.url }}" alt="{{ food.name }}" loading="lazy">
+        <div class="price-badge">{{ food.price }}</div>
+    </div>
+
+    <div class="card-body">
+        <h2>{{ food.name }}</h2>
+        <p>{{ food.description }}</p>
+        
+        <div class="card-footer">
+            <h3 class="price-display"><span class="price-symbol"></span>{{ food.price }}</h3>
+            <a href="{% url 'order' food.id %}" class="btn-order-link">
+                <button class="btn-order"><i class="fa-solid fa-cart-shopping"></i> Order Now</button>
+            </a>
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="empty-menu">
+    <i class="fa-solid fa-bowl-rice"></i>
+    <h3>No Menu Items Available</h3>
+    <p>Please check back soon for our fresh culinary selections!</p>
+</div>
+{% endfor %}
+</div>
+{% endblock content %}

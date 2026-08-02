@@ -1,0 +1,84 @@
+{% extends "restorent/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'restorent/css/contact.css' %}?v=3">
+{% endblock css %}
+
+{% block content %}
+<section class="contact-header-section">
+    <span class="contact-badge"><i class="fa-solid fa-headset"></i> GET IN TOUCH</span>
+    <h1>Contact Our Team</h1>
+    <p>Have questions, special event inquiries, or catering requests? We'd love to hear from you!</p>
+</section>
+
+<div class="contact-container">
+    <div class="contact-grid">
+        <!-- Contact Info Cards -->
+        <div class="contact-info-panel">
+            <div class="info-card">
+                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="info-content">
+                    <h3>Visit Us</h3>
+                    <p>Main Road, Bhatkal, Karnataka 581320</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                <div class="info-content">
+                    <h3>Call Us Directly</h3>
+                    <p>+91 98765 43210 / +91 91234 56789</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="info-content">
+                    <h3>Email Us</h3>
+                    <p>resto@gmail.com / support@resto.com</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                <div class="info-content">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Sunday: 10:00 AM - 10:00 PM</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="contact-form-card">
+            <h2><i class="fa-solid fa-paper-plane"></i> Send Us a Message</h2>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for reaching out! We will contact you shortly.');">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-user"></i> Your Name</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-heading"></i> Subject</label>
+                    <input type="text" placeholder="Reservation, Feedback, Catering..." required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-comment"></i> Your Message</label>
+                    <textarea rows="5" placeholder="How can we assist you today?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-send"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}

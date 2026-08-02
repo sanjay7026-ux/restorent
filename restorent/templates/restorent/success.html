@@ -1,0 +1,50 @@
+{% extends "restorent/base.html" %}
+{% load static %}
+
+{% block title %}Order Success{% endblock title %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'restorent/css/success.css' %}?v=3">
+{% endblock css %}
+
+{% block content %}
+<div class="success-page-container">
+    <div class="con">
+        <div class="s-card">
+            <div class="success-icon-wrapper">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            
+            <h1>Order Confirmed!</h1>
+            <p class="success-subtext">Thank you for your order. Our master chef is preparing your meal with care.</p>
+            
+            <div class="receipt-box">
+                <div class="receipt-row">
+                    <span class="label"><i class="fa-solid fa-user"></i> Customer Name:</span>
+                    <strong class="value">{{ customer_name }}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span class="label"><i class="fa-solid fa-tag"></i> Item Price:</span>
+                    <strong class="value">{{ price }}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span class="label"><i class="fa-solid fa-box"></i> Quantity:</span>
+                    <strong class="value">{{ quantity }}</strong>
+                </div>
+                <div class="receipt-divider"></div>
+                <div class="receipt-row total-row">
+                    <span class="label">Total Amount:</span>
+                    <strong class="total-value">{{ total }}</strong>
+                </div>
+            </div>
+
+            <p class="tq"><i class="fa-solid fa-heart"></i> Thank you! Visit us again soon!</p>
+
+            <div class="btn1">
+                <a href="{% url 'menu' %}">
+                    <button class="btn"><i class="fa-solid fa-arrow-left"></i> Back to Menu</button>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

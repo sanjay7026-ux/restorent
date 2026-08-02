@@ -1,0 +1,73 @@
+{% extends "restorent/base.html" %}
+{% load static %}
+
+{% block title %}Order {{ food.name }}{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'restorent/css/order.css' %}?v=3">
+{% endblock css %}
+
+{% block content %}
+<div class="order-page-container">
+    <div class="order-grid">
+        <!-- Item Overview Card -->
+        <div class="main-1 item-card">
+            <span class="order-badge"><i class="fa-solid fa-utensils"></i> Complete Your Order</span>
+            <h1>Order {{ food.name }}</h1>
+            
+            <div class="main-2 image-container">
+                <img src="{{ food.image.url }}" alt="{{ food.name }}">
+                <div class="item-details">
+                    <p class="item-description">{{ food.description }}</p>
+                    <div class="price-tag">
+                        <span>Price:</span>
+                        <strong class="price-value">${{ food.price }}</strong>
+                    </div>
+                </div>
+            </div>
+            
+            {% if success %}
+            <p class="success-msg"><i class="fa-solid fa-circle-check"></i> {{ success }}</p>
+            {% endif %}
+
+            <div class="order-highlights">
+                <div class="highlight-item"><i class="fa-solid fa-truck-fast"></i> Delivery in ~30 min</div>
+                <div class="highlight-item"><i class="fa-solid fa-shield-halved"></i> 100% Hot & Fresh Guarantee</div>
+            </div>
+        </div>
+
+        <!-- Order Form Card -->
+        <div class="form-container">
+            <div class="form-header">
+                <h2><i class="fa-solid fa-clipboard-list"></i> Customer Details</h2>
+                <p>Please enter your contact & order quantity details below.</p>
+            </div>
+            
+            <div class="form">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="input-group">
+                        <label for="customer_name"><i class="fa-solid fa-user"></i> Full Name :</label>
+                        <input type="text" id="customer_name" name="customer_name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="phone"><i class="fa-solid fa-phone"></i> Phone Number :</label>
+                        <input type="text" id="phone" name="phone" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="quantity"><i class="fa-solid fa-hashtag"></i> Quantity :</label>
+                        <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit-order">
+                        <i class="fa-solid fa-paper-plane"></i> Place Order Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
